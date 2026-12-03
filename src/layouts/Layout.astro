@@ -80,6 +80,10 @@ import Lightbox from '../components/Lightbox.astro';
     <meta name="twitter:image:alt" content={imageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Umami Cloud analytics: cookieless, no personal data, so no consent banner is needed.
+         data-domains limits tracking to the live site, so local dev and previews are not counted. -->
+    <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="55aea80a-8ea6-49b0-b1fd-03751d833b7b" data-domains="www.ksmpartners.com"></script>
   </head>
   <body class="min-h-screen overflow-x-hidden font-sans">
     <slot />

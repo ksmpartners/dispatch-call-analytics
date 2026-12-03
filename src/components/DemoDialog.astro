@@ -123,6 +123,8 @@ const entities = ['Balancing Authority', 'Distribution Provider', 'Generator Ope
         const messages = (data?.errors ?? []).map((er: { message?: string }) => er.message).filter(Boolean);
         throw new Error(messages.join(' '));
       }
+      // Count the conversion in Umami; the script may be blocked or absent (local dev), so guard it.
+      (window as any).umami?.track('Demo request submitted');
       form.reset();
       formWrap.classList.add('hidden');
       success.classList.remove('hidden');
